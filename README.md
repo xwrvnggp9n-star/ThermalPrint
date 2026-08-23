@@ -5,7 +5,8 @@ as `MXW01-XXXX`) from macOS — without the adware "Fun Print" iOS app.
 
 ThermalPrint scales any photo to the printer's 384 px width, Floyd–Steinberg dithers it
 to 1-bit black & white so gradients still read well, and streams it over Bluetooth LE.
-It ships as a drag-and-drop Mac app and as a command-line tool, both built on a
+It ships as a drag-and-drop Mac app, a command-line tool, and a native iOS port
+(`ios/`, SwiftUI), all built on a
 clean-room implementation of the documented MXW01 protocol — no vendored third-party code.
 
 <p align="center">
@@ -32,10 +33,10 @@ https://github.com/xwrvnggp9n-star/ThermalPrint/releases
 
 1. Unzip it (double-click the zip).
 2. Drag **ThermalPrint.app** into **/Applications**.
-3. **First launch only:** right-click (or Control-click) the app and choose
-   **Open**, then click **Open** in the dialog. The app is ad-hoc signed (no paid
-   Apple developer certificate), so macOS blocks a plain double-click the first
-   time. After that, it opens normally.
+3. Double-click to open. Releases are Developer ID-signed and notarized, so
+   Gatekeeper lets them through. (An old ad-hoc-signed build is the exception:
+   right-click the app, choose **Open**, then click **Open** in the dialog —
+   first launch only.)
 
 The prebuilt app is self-contained (Python and all libraries are bundled) and built
 for Apple silicon (arm64). On an Intel Mac, build from source instead (see
@@ -98,8 +99,9 @@ Two build scripts live in `app/`:
 bash app/build_release.sh
 ```
 
-This bundles Python and all dependencies with PyInstaller, ad-hoc signs the app,
-and produces:
+This bundles Python and all dependencies with PyInstaller, signs the app
+(Developer ID + notarization when the certificate is in the keychain; ad-hoc
+fallback for local dev builds), and produces:
 
 - `dist/ThermalPrint.app` — self-contained, drag anywhere
 - `dist/ThermalPrint-<version>.zip` — the distributable
@@ -146,8 +148,9 @@ Options:
   mxprint.py scan`) and grant Terminal Bluetooth access when asked; that also unblocks
   the app.
 
-**"App is damaged" / won't open after download** — that's Gatekeeper objecting to the
-ad-hoc signature. Right-click the app and choose **Open** (see "Download & install").
+**"App is damaged" / won't open after download** — that's Gatekeeper objecting to an
+old ad-hoc-signed build (current releases are signed and notarized). Right-click the
+app and choose **Open** (see "Download & install").
 
 **"No MXW01 printer found"** — printer off, asleep, or already connected to your phone.
 Power-cycle it and make sure the Fun Print app / phone isn't holding the connection.
