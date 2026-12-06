@@ -84,6 +84,7 @@ cd ~/Projects/ThermalPrint
 python3 -m venv .venv
 .venv/bin/python -m pip install bleak Pillow
 .venv/bin/python gui.py          # run the GUI directly, no bundle needed
+.venv/bin/python -m unittest discover -s tests   # run the tests (no printer needed)
 ```
 
 Two build scripts live in `app/`:
